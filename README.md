@@ -1,42 +1,42 @@
 # Le Registre
 
-Registro simples e rápido para acompanhar gastos de um dia na praia, parque ou passeio contra um orçamento em reais (R$).
+A simple, fast expense ledger to track spending against a budget during a day at the beach, park, or outing (in BRL `R$`, with a French Tricolore color scheme).
 
 ## Stack
 
 - **Vite + React + TypeScript + Tailwind CSS v4**
-- **Supabase** (Postgres) para armazenamento dos dias e gastos
-- **Vercel** para hospedagem (`vercel.json` já configurado para rotas `/day/:id`)
+- **Supabase** (Postgres) for storing expense days and expenses
+- **Vercel** for hosting (`vercel.json` is preconfigured for `/day/:id` routes)
 
-## Estrutura por feature
+## Feature Structure
 
 ```
 src/
-├── lib/                 # Cliente Supabase e formatação BRL / UUID
-├── shared/              # Barra Tricolore, cabeçalho e aviso de configuração
+├── lib/                 # Supabase client and BRL / UUID helpers
+├── shared/              # Tricolore bar, header, and setup notice
 └── features/
-    ├── days/            # Criar dia e listar todos os dias registrados
-    ├── budget/          # Resumo do orçamento, barra de uso e edição inline
-    └── expenses/        # Adicionar, listar e remover gastos de um dia
+    ├── days/            # Create, list, and delete expense days (UUID-based)
+    ├── budget/          # Budget summary, progress bar, and inline budget editor
+    └── expenses/        # Add, list, and delete expenses for a day
 ```
 
-## Configuração
+## Setup
 
-1. **Banco no Supabase**: execute [supabase/schema.sql](supabase/schema.sql) no SQL Editor do seu projeto Supabase.
-2. **Variáveis de ambiente**: copie `.env.example` para `.env` e preencha:
+1. **Supabase database**: run [supabase/schema.sql](supabase/schema.sql) in your Supabase project's SQL Editor.
+2. **Environment variables**: copy `.env.example` to `.env` and fill in your Project URL and Publishable (or legacy `anon`) key:
    ```env
-   VITE_SUPABASE_URL=https://seu-projeto.supabase.co
-   VITE_SUPABASE_ANON_KEY=sua-chave-anon
+   VITE_SUPABASE_URL=https://your-project.supabase.co
+   VITE_SUPABASE_ANON_KEY=sb_publishable_...
    ```
-3. **Rodar localmente**:
+3. **Run locally**:
    ```bash
    npm install
    npm run dev
    ```
-   *(Ou com Deno: `deno install --node-modules-dir=auto && deno run -A npm:vite`)*
+   *(Or with Deno: `deno install --node-modules-dir=auto && deno task dev` — pass `-- --host` to access from another device on the same Wi-Fi.)*
 
-## Deploy na Vercel
+## Deploying to Vercel
 
-1. Importe o repositório na Vercel (detecção automática de **Vite**).
-2. Adicione `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` nas Environment Variables da Vercel.
-3. Faça o deploy — qualquer link `/day/<uuid>` funcionará diretamente graças ao `vercel.json`.
+1. Import this repository in Vercel (**Vite** is detected automatically).
+2. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under **Project Settings → Environment Variables**.
+3. Deploy — direct `/day/<uuid>` links work out of the box via `vercel.json`.
