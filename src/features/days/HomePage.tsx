@@ -1,7 +1,6 @@
 import { Header } from '../../shared/Header'
 import { SetupNotice } from '../../shared/SetupNotice'
 import { CreateDayForm } from './CreateDayForm'
-import { OpenByUuidForm } from './OpenByUuidForm'
 import { RecentDaysList } from './RecentDaysList'
 
 export function HomePage() {
@@ -12,7 +11,6 @@ export function HomePage() {
         <SetupNotice />
         <CreateDayForm />
         <RecentDaysList />
-        <OpenByUuidForm />
       </main>
     </div>
   )

@@ -15,7 +15,7 @@ src/
 ├── lib/                 # Cliente Supabase e formatação BRL / UUID
 ├── shared/              # Barra Tricolore, cabeçalho e aviso de configuração
 └── features/
-    ├── days/            # Criar dia, abrir por UUID, dias recentes (localStorage)
+    ├── days/            # Criar dia e dias recentes (localStorage)
     ├── budget/          # Resumo do orçamento, barra de uso e edição inline
     └── expenses/        # Adicionar, listar e remover gastos de um dia
 ```
