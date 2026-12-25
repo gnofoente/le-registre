@@ -1,5 +1,27 @@
 import { getSupabase } from '../../lib/supabase'
-import type { ExpenseDay } from './types'
+import type { ExpenseDay, ExpenseDaySummary } from './types'
+
+export async function listDays(): Promise<ExpenseDaySummary[]> {
+  const supabase = getSupabase()
+  const { data, error } = await supabase
+    .from('expense_days')
+    .select('id, name, budget_cents, created_at, expenses(amount_cents)')
+    .order('created_at', { ascending: false })
+
+  if (error) {
+    throw new Error(`Erro ao carregar os dias: ${error.message}`)
+  }
+
+  type Row = ExpenseDay & { expenses: { amount_cents: number }[] | null }
+
+  return ((data as Row[]) ?? []).map(({ expenses, ...day }) => ({
+    ...day,
+    total_spent_cents: (expenses ?? []).reduce(
+      (sum, item) => sum + item.amount_cents,
+      0,
+    ),
+  }))
+}
 
 export async function createDay(
   name: string,

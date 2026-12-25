@@ -1,7 +1,7 @@
 import { Header } from '../../shared/Header'
 import { SetupNotice } from '../../shared/SetupNotice'
 import { CreateDayForm } from './CreateDayForm'
-import { RecentDaysList } from './RecentDaysList'
+import { DaysList } from './DaysList'
 
 export function HomePage() {
   return (
@@ -10,7 +10,7 @@ export function HomePage() {
       <main className="mx-auto max-w-lg space-y-5 px-4 py-6">
         <SetupNotice />
         <CreateDayForm />
-        <RecentDaysList />
+        <DaysList />
       </main>
     </div>
   )

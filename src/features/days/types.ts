@@ -5,9 +5,6 @@ export interface ExpenseDay {
   created_at: string
 }
 
-export interface RecentDay {
-  id: string
-  name: string
-  budget_cents: number
-  visitedAt: string
+export interface ExpenseDaySummary extends ExpenseDay {
+  total_spent_cents: number
 }

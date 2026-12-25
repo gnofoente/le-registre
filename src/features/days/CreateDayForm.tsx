@@ -4,7 +4,6 @@ import { Plus } from 'lucide-react'
 import { parseBRLToCents } from '../../lib/format'
 import { isSupabaseConfigured } from '../../lib/supabase'
 import { createDay } from './api'
-import { saveRecentDay } from './storage'
 
 export function CreateDayForm() {
   const [, setLocation] = useLocation()
@@ -32,7 +31,6 @@ export function CreateDayForm() {
     setSubmitting(true)
     try {
       const day = await createDay(trimmedName, budgetCents)
-      saveRecentDay(day)
       setLocation(`/day/${day.id}`)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erro ao criar o dia.')

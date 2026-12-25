@@ -5,7 +5,6 @@ import { Header } from '../../shared/Header'
 import { SetupNotice } from '../../shared/SetupNotice'
 import { BudgetSummaryCard } from '../budget/BudgetSummaryCard'
 import { getDay, updateDayBudget } from '../days/api'
-import { saveRecentDay } from '../days/storage'
 import type { ExpenseDay } from '../days/types'
 import { addExpense, deleteExpense, listExpenses } from './api'
 import { AddExpenseForm } from './AddExpenseForm'
@@ -46,7 +45,6 @@ export function DayLedgerPage() {
         } else {
           setDay(loadedDay)
           setExpenses(loadedExpenses)
-          saveRecentDay(loadedDay)
         }
       } catch (err) {
         if (!active) return
@@ -68,7 +66,6 @@ export function DayLedgerPage() {
     if (!day) return
     const updated = await updateDayBudget(day.id, budgetCents)
     setDay(updated)
-    saveRecentDay(updated)
   }
 
   async function handleAddExpense(name: string, amountCents: number) {
