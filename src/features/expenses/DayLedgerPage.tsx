@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Link, useRoute } from 'wouter'
+import { Link, useLocation, useRoute } from 'wouter'
+import { Trash2 } from 'lucide-react'
 import { extractUuid } from '../../lib/format'
 import { Header } from '../../shared/Header'
 import { SetupNotice } from '../../shared/SetupNotice'
 import { BudgetSummaryCard } from '../budget/BudgetSummaryCard'
-import { getDay, updateDayBudget } from '../days/api'
+import { deleteDay, getDay, updateDayBudget } from '../days/api'
+import { DeleteDayModal } from '../days/DeleteDayModal'
 import type { ExpenseDay } from '../days/types'
 import { addExpense, deleteExpense, listExpenses } from './api'
 import { AddExpenseForm } from './AddExpenseForm'
@@ -12,6 +14,7 @@ import { ExpenseList } from './ExpenseList'
 import type { Expense } from './types'
 
 export function DayLedgerPage() {
+  const [, setLocation] = useLocation()
   const [, params] = useRoute('/day/:id')
   const dayId = params?.id ? extractUuid(params.id) : null
 
@@ -19,6 +22,7 @@ export function DayLedgerPage() {
   const [expenses, setExpenses] = useState<Expense[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [showDeleteModal, setShowDeleteModal] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -79,6 +83,12 @@ export function DayLedgerPage() {
     setExpenses((prev) => prev.filter((item) => item.id !== expenseId))
   }
 
+  async function handleDeleteDay() {
+    if (!day) return
+    await deleteDay(day.id)
+    setLocation('/')
+  }
+
   return (
     <div className="min-h-screen bg-[#F7F8FA]">
       <Header showBack />
@@ -112,6 +122,25 @@ export function DayLedgerPage() {
             />
             <AddExpenseForm onAdd={handleAddExpense} />
             <ExpenseList expenses={expenses} onDelete={handleDeleteExpense} />
+
+            <div className="pt-2 text-center">
+              <button
+                type="button"
+                onClick={() => setShowDeleteModal(true)}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-400 transition hover:bg-france-red-soft hover:text-france-red"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                Excluir este dia
+              </button>
+            </div>
+
+            {showDeleteModal && (
+              <DeleteDayModal
+                dayName={day.name}
+                onConfirm={handleDeleteDay}
+                onCancel={() => setShowDeleteModal(false)}
+              />
+            )}
           </>
         )}
       </main>

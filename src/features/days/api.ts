@@ -74,3 +74,12 @@ export async function updateDayBudget(
 
   return data as ExpenseDay
 }
+
+export async function deleteDay(id: string): Promise<void> {
+  const supabase = getSupabase()
+  const { error } = await supabase.from('expense_days').delete().eq('id', id)
+
+  if (error) {
+    throw new Error(`Não foi possível excluir o dia: ${error.message}`)
+  }
+}
