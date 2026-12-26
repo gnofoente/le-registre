@@ -102,7 +102,7 @@ export function DaysList() {
                         {isOverBudget ? '-' : ''}
                         {formatBRL(Math.abs(remainingCents))}
                       </span>
-                      <ChevronRight className="h-4 w-4 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-france-blue" />
+                      <ChevronRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-france-blue" />
                     </div>
                   </Link>
 
@@ -111,7 +111,7 @@ export function DaysList() {
                     onClick={() => setDayToDelete(day)}
                     aria-label={`Excluir ${day.name}`}
                     title="Excluir dia"
-                    className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-300 transition hover:bg-france-red-soft hover:text-france-red"
+                    className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-slate-400 transition hover:bg-france-red-soft hover:text-france-red"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>

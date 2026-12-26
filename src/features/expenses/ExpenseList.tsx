@@ -66,7 +66,7 @@ export function ExpenseList({ expenses, onDelete }: ExpenseListProps) {
                     disabled={isDeleting}
                     aria-label={`Remover ${expense.name}`}
                     title="Remover gasto"
-                    className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-300 transition hover:bg-france-red-soft hover:text-france-red disabled:opacity-40"
+                    className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-slate-400 transition hover:bg-france-red-soft hover:text-france-red disabled:opacity-40"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>

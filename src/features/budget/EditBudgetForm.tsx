@@ -49,7 +49,7 @@ export function EditBudgetForm({
             autoFocus
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            className="tabular-nums w-full rounded-xl bg-white py-2 pr-3 pl-10 text-base font-semibold text-slate-900 shadow-xs outline-none ring-2 ring-white/40 sm:pl-9 sm:text-sm"
+            className="tabular-nums w-full rounded-2xl bg-white py-2 pr-3 pl-10 text-base font-semibold text-slate-900 shadow-xs outline-none ring-2 ring-white/40 sm:pl-9 sm:text-sm"
             disabled={saving}
           />
         </div>
@@ -57,7 +57,7 @@ export function EditBudgetForm({
           type="submit"
           disabled={saving}
           aria-label="Salvar orçamento"
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl bg-white text-france-blue shadow-xs transition hover:bg-blue-50 disabled:opacity-50 sm:h-9 sm:w-9"
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-france-blue shadow-xs transition hover:bg-blue-50 disabled:opacity-50 sm:h-9 sm:w-9"
         >
           <Check className="h-4 w-4" />
         </button>
@@ -66,7 +66,7 @@ export function EditBudgetForm({
           onClick={onCancel}
           disabled={saving}
           aria-label="Cancelar edição"
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/25 bg-white/10 text-white transition hover:bg-white/20 sm:h-9 sm:w-9"
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20 sm:h-9 sm:w-9"
         >
           <X className="h-4 w-4" />
         </button>

@@ -17,12 +17,12 @@ export function BrandMark({ size = 'sm' }: BrandMarkProps) {
         Le Registre.
       </span>
       <span
-        className={`mt-1 flex overflow-hidden rounded-full ring-1 ring-white/25 ${
+        className={`mt-1 flex overflow-hidden rounded-full ring-1 ring-white/40 ${
           isLarge ? 'h-1.5 w-9' : 'h-1.5 w-7'
         }`}
         aria-hidden="true"
       >
-        <span className="w-1/3 bg-[#1D4ED8]" />
+        <span className="w-1/3 bg-france-blue" />
         <span className="w-1/3 bg-white" />
         <span className="w-1/3 bg-france-red" />
       </span>
