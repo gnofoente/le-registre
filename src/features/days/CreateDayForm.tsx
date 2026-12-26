@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useLocation } from 'wouter'
 import { Plus } from 'lucide-react'
-import { parseBRLToCents } from '../../lib/format'
+import { formatBRLInput, parseBRLToCents } from '../../lib/format'
 import { isSupabaseConfigured } from '../../lib/supabase'
 import { useCreateDayMutation } from './queries'
 
@@ -73,10 +73,10 @@ export function CreateDayForm() {
             <input
               id="day-budget"
               type="text"
-              inputMode="decimal"
+              inputMode="numeric"
               value={budget}
               onChange={(e) => {
-                setBudget(e.target.value)
+                setBudget(formatBRLInput(e.target.value))
                 if (error) setError(null)
               }}
               placeholder="200,00"

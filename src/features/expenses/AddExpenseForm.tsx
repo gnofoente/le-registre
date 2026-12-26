@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { Plus } from 'lucide-react'
-import { parseBRLToCents } from '../../lib/format'
+import { formatBRLInput, parseBRLToCents } from '../../lib/format'
 
 interface AddExpenseFormProps {
   onAdd: (name: string, amountCents: number) => Promise<void>
@@ -88,11 +88,11 @@ export function AddExpenseForm({ onAdd }: AddExpenseFormProps) {
             <input
               ref={amountInputRef}
               type="text"
-              inputMode="decimal"
+              inputMode="numeric"
               enterKeyHint="done"
               value={amount}
               onChange={(e) => {
-                setAmount(e.target.value)
+                setAmount(formatBRLInput(e.target.value))
                 if (error) setError(null)
               }}
               onKeyDown={handleAmountKeyDown}

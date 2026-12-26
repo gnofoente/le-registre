@@ -1,6 +1,10 @@
 import { useState, type FormEvent } from 'react'
 import { Check, X } from 'lucide-react'
-import { formatCentsForInput, parseBRLToCents } from '../../lib/format'
+import {
+  formatBRLInput,
+  formatCentsForInput,
+  parseBRLToCents,
+} from '../../lib/format'
 
 interface EditBudgetFormProps {
   currentBudgetCents: number
@@ -45,10 +49,11 @@ export function EditBudgetForm({
           </span>
           <input
             type="text"
-            inputMode="decimal"
+            inputMode="numeric"
             autoFocus
             value={value}
-            onChange={(e) => setValue(e.target.value)}
+            onChange={(e) => setValue(formatBRLInput(e.target.value))}
+            placeholder="0,00"
             className="tabular-nums w-full rounded-2xl bg-white py-2 pr-3 pl-10 text-base font-semibold text-slate-900 shadow-xs outline-none ring-2 ring-white/40 sm:pl-9 sm:text-sm"
             disabled={saving}
           />
