@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { Plus } from 'lucide-react'
 import { parseBRLToCents } from '../../lib/format'
 
@@ -8,13 +8,13 @@ interface AddExpenseFormProps {
 
 export function AddExpenseForm({ onAdd }: AddExpenseFormProps) {
   const nameInputRef = useRef<HTMLInputElement>(null)
+  const amountInputRef = useRef<HTMLInputElement>(null)
   const [name, setName] = useState('')
   const [amount, setAmount] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault()
+  async function handleAdd() {
     setError(null)
 
     const trimmedName = name.trim()
@@ -42,6 +42,24 @@ export function AddExpenseForm({ onAdd }: AddExpenseFormProps) {
     }
   }
 
+  function handleSubmit(e: FormEvent) {
+    e.preventDefault()
+  }
+
+  function handleNameKeyDown(e: KeyboardEvent<HTMLInputElement>) {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      amountInputRef.current?.focus()
+    }
+  }
+
+  function handleAmountKeyDown(e: KeyboardEvent<HTMLInputElement>) {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      amountInputRef.current?.blur()
+    }
+  }
+
   return (
     <section>
       <form onSubmit={handleSubmit}>
@@ -49,11 +67,13 @@ export function AddExpenseForm({ onAdd }: AddExpenseFormProps) {
           <input
             ref={nameInputRef}
             type="text"
+            enterKeyHint="next"
             value={name}
             onChange={(e) => {
               setName(e.target.value)
               if (error) setError(null)
             }}
+            onKeyDown={handleNameKeyDown}
             placeholder="O que comprou?"
             maxLength={80}
             aria-label="O que comprou?"
@@ -66,13 +86,16 @@ export function AddExpenseForm({ onAdd }: AddExpenseFormProps) {
           <div className="flex shrink-0 items-center gap-1">
             <span className="text-sm font-medium text-slate-400">R$</span>
             <input
+              ref={amountInputRef}
               type="text"
               inputMode="decimal"
+              enterKeyHint="done"
               value={amount}
               onChange={(e) => {
                 setAmount(e.target.value)
                 if (error) setError(null)
               }}
+              onKeyDown={handleAmountKeyDown}
               placeholder="0,00"
               aria-label="Valor em reais"
               className="tabular-nums w-18 bg-transparent text-right text-base font-medium text-slate-900 outline-none placeholder:text-slate-400 sm:w-20 sm:text-sm"
@@ -81,7 +104,8 @@ export function AddExpenseForm({ onAdd }: AddExpenseFormProps) {
           </div>
 
           <button
-            type="submit"
+            type="button"
+            onClick={handleAdd}
             disabled={submitting}
             aria-label="Adicionar gasto"
             title="Adicionar gasto"
