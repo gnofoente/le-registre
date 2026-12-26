@@ -19,13 +19,19 @@ export function DeleteDayModal({
   const isConfirmed = confirmation.trim().toLowerCase() === 'delete'
 
   useEffect(() => {
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape' && !deleting) {
         onCancel()
       }
     }
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
   }, [deleting, onCancel])
 
   async function handleSubmit(e: FormEvent) {
@@ -105,7 +111,7 @@ export function DeleteDayModal({
               onChange={(e) => setConfirmation(e.target.value)}
               placeholder="delete"
               disabled={deleting}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-france-red focus:ring-2 focus:ring-france-red/15"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-france-red focus:ring-2 focus:ring-france-red/15 sm:text-sm"
             />
           </div>
 

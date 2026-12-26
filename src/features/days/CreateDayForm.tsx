@@ -63,7 +63,7 @@ export function CreateDayForm() {
             onChange={(e) => setName(e.target.value)}
             placeholder="Ex: Praia de Ipanema, Parque Ibirapuera"
             maxLength={80}
-            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-france-blue focus:ring-2 focus:ring-france-blue/15"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-france-blue focus:ring-2 focus:ring-france-blue/15 sm:text-sm"
             disabled={submitting}
           />
         </div>
@@ -76,7 +76,7 @@ export function CreateDayForm() {
             Orçamento (R$)
           </label>
           <div className="relative">
-            <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-sm font-semibold text-slate-400">
+            <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-base font-semibold text-slate-400 sm:text-sm">
               R$
             </span>
             <input
@@ -86,7 +86,7 @@ export function CreateDayForm() {
               value={budget}
               onChange={(e) => setBudget(e.target.value)}
               placeholder="200,00"
-              className="tabular-nums w-full rounded-xl border border-slate-300 bg-white py-2.5 pr-3.5 pl-10 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-france-blue focus:ring-2 focus:ring-france-blue/15"
+              className="tabular-nums w-full rounded-xl border border-slate-300 bg-white py-2.5 pr-3.5 pl-11 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-france-blue focus:ring-2 focus:ring-france-blue/15 sm:pl-10 sm:text-sm"
               disabled={submitting}
             />
           </div>

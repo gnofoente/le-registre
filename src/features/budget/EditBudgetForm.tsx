@@ -40,7 +40,7 @@ export function EditBudgetForm({
     <form onSubmit={handleSubmit} className="mt-3 space-y-2">
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
-          <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-xs font-semibold text-slate-400">
+          <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-sm font-semibold text-slate-400 sm:text-xs">
             R$
           </span>
           <input
@@ -49,7 +49,7 @@ export function EditBudgetForm({
             autoFocus
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            className="tabular-nums w-full rounded-lg border border-france-blue bg-white py-1.5 pr-3 pl-9 text-sm text-slate-900 outline-none ring-2 ring-france-blue/15"
+            className="tabular-nums w-full rounded-lg border border-france-blue bg-white py-1.5 pr-3 pl-10 text-base text-slate-900 outline-none ring-2 ring-france-blue/15 sm:pl-9 sm:text-sm"
             disabled={saving}
           />
         </div>
@@ -57,7 +57,7 @@ export function EditBudgetForm({
           type="submit"
           disabled={saving}
           aria-label="Salvar orçamento"
-          className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg bg-france-blue text-white transition hover:bg-france-blue-dark disabled:opacity-50"
+          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg bg-france-blue text-white transition hover:bg-france-blue-dark disabled:opacity-50 sm:h-8 sm:w-8"
         >
           <Check className="h-4 w-4" />
         </button>
@@ -66,7 +66,7 @@ export function EditBudgetForm({
           onClick={onCancel}
           disabled={saving}
           aria-label="Cancelar edição"
-          className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50"
+          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 sm:h-8 sm:w-8"
         >
           <X className="h-4 w-4" />
         </button>
