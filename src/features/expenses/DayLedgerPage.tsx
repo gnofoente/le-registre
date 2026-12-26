@@ -1,9 +1,12 @@
 import { useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { Link, useLocation, useRoute } from 'wouter'
 import { Trash2 } from 'lucide-react'
 import { extractUuid } from '../../lib/format'
+import { queryKeys } from '../../lib/queryClient'
 import { isSupabaseConfigured } from '../../lib/supabase'
 import { Header } from '../../shared/Header'
+import { PullToRefresh } from '../../shared/PullToRefresh'
 import { SetupNotice } from '../../shared/SetupNotice'
 import { BudgetSummaryCard } from '../budget/BudgetSummaryCard'
 import { DeleteDayModal } from '../days/DeleteDayModal'
@@ -12,6 +15,7 @@ import {
   useDeleteDayMutation,
   useUpdateDayBudgetMutation,
 } from '../days/queries'
+import type { ExpenseDaySummary } from '../days/types'
 import { AddExpenseForm } from './AddExpenseForm'
 import { ExpenseList } from './ExpenseList'
 import {
@@ -21,6 +25,7 @@ import {
 } from './queries'
 
 export function DayLedgerPage() {
+  const queryClient = useQueryClient()
   const [, setLocation] = useLocation()
   const [, params] = useRoute('/day/:id')
   const dayId = params?.id ? extractUuid(params.id) : null
@@ -74,10 +79,40 @@ export function DayLedgerPage() {
     setLocation('/')
   }
 
+  async function handleRefresh() {
+    if (!dayId || !isSupabaseConfigured) return
+    const [dayResult, expensesResult] = await Promise.all([
+      dayQuery.refetch(),
+      expensesQuery.refetch(),
+    ])
+
+    const refreshedDay = dayResult.data
+    const refreshedExpenses = expensesResult.data
+    if (refreshedDay && refreshedExpenses) {
+      const refreshedTotal = refreshedExpenses.reduce(
+        (sum, item) => sum + item.amount_cents,
+        0,
+      )
+      queryClient.setQueryData<ExpenseDaySummary[]>(queryKeys.days, (prev) =>
+        prev?.map((item) =>
+          item.id === refreshedDay.id
+            ? {
+                ...item,
+                name: refreshedDay.name,
+                budget_cents: refreshedDay.budget_cents,
+                total_spent_cents: refreshedTotal,
+              }
+            : item,
+        ),
+      )
+    }
+  }
+
   return (
     <div className="min-h-dvh bg-[#F7F8FA]">
       <Header showBack />
-      <main className="mx-auto max-w-lg space-y-4 px-4 py-4 sm:space-y-5 sm:py-6">
+      <PullToRefresh onRefresh={handleRefresh}>
+        <main className="mx-auto max-w-lg space-y-4 px-4 py-4 sm:space-y-5 sm:py-6">
         <SetupNotice />
 
         {isLoading && (
@@ -130,7 +165,8 @@ export function DayLedgerPage() {
             )}
           </>
         )}
-      </main>
+        </main>
+      </PullToRefresh>
     </div>
   )
 }
