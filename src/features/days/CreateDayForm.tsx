@@ -3,14 +3,16 @@ import { useLocation } from 'wouter'
 import { Plus } from 'lucide-react'
 import { parseBRLToCents } from '../../lib/format'
 import { isSupabaseConfigured } from '../../lib/supabase'
-import { createDay } from './api'
+import { useCreateDayMutation } from './queries'
 
 export function CreateDayForm() {
   const [, setLocation] = useLocation()
+  const createDayMutation = useCreateDayMutation()
   const [name, setName] = useState('')
   const [budget, setBudget] = useState('')
-  const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  const submitting = createDayMutation.isPending
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
@@ -28,14 +30,14 @@ export function CreateDayForm() {
       return
     }
 
-    setSubmitting(true)
     try {
-      const day = await createDay(trimmedName, budgetCents)
+      const day = await createDayMutation.mutateAsync({
+        name: trimmedName,
+        budgetCents,
+      })
       setLocation(`/day/${day.id}`)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erro ao criar o dia.')
-    } finally {
-      setSubmitting(false)
     }
   }
 
