@@ -15,8 +15,8 @@ export function formatCentsForInput(cents: number): string {
 }
 
 /**
- * Converte strings no formato brasileiro ("150,50", "1.200,00", "45")
- * ou decimal ("150.50") para centavos inteiros.
+ * Converts Brazilian-formatted ("150,50", "1.200,00", "45")
+ * or decimal ("150.50") currency strings to integer cents.
  */
 export function parseBRLToCents(raw: string): number | null {
   const cleaned = raw.replace(/R\$|\s/g, '').trim()
