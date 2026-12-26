@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from '../../lib/queryClient'
 import { isSupabaseConfigured } from '../../lib/supabase'
 import type { ExpenseDaySummary } from '../days/types'
-import { addExpense, deleteExpense, listExpenses } from './api'
+import { addExpense, deleteExpense, listExpenses, updateExpense } from './api'
 import type { Expense } from './types'
 
 export function useExpensesQuery(dayId: string | null) {
@@ -33,6 +33,46 @@ export function useAddExpenseMutation(dayId: string) {
             : day,
         ),
       )
+    },
+  })
+}
+
+export function useUpdateExpenseMutation(dayId: string) {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({
+      expenseId,
+      name,
+      amountCents,
+    }: {
+      expenseId: string
+      name: string
+      amountCents: number
+    }) => updateExpense(expenseId, name, amountCents),
+    onSuccess: (updated) => {
+      const previous = queryClient.getQueryData<Expense[]>(
+        queryKeys.expenses(dayId),
+      )
+      const oldExpense = previous?.find((item) => item.id === updated.id)
+      const delta = oldExpense ? updated.amount_cents - oldExpense.amount_cents : 0
+
+      queryClient.setQueryData<Expense[]>(queryKeys.expenses(dayId), (prev) =>
+        (prev ?? []).map((item) => (item.id === updated.id ? updated : item)),
+      )
+
+      if (delta !== 0) {
+        queryClient.setQueryData<ExpenseDaySummary[]>(queryKeys.days, (prev) =>
+          prev?.map((day) =>
+            day.id === dayId
+              ? {
+                  ...day,
+                  total_spent_cents: Math.max(0, day.total_spent_cents + delta),
+                }
+              : day,
+          ),
+        )
+      }
     },
   })
 }

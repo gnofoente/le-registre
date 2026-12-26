@@ -24,7 +24,7 @@ create index if not exists expenses_day_id_created_at_idx
 -- Permissões de acesso para a API pública (publishable / anon key)
 grant usage on schema public to anon, authenticated;
 grant select, insert, update, delete on table public.expense_days to anon, authenticated;
-grant select, insert, delete on table public.expenses to anon, authenticated;
+grant select, insert, update, delete on table public.expenses to anon, authenticated;
 
 -- Row Level Security (acesso aberto via UUID compartilhável, sem login)
 alter table public.expense_days enable row level security;
@@ -53,6 +53,11 @@ create policy "Anyone can read expenses"
 
 create policy "Anyone can create expenses"
   on public.expenses for insert
+  with check (true);
+
+create policy "Anyone can update expenses"
+  on public.expenses for update
+  using (true)
   with check (true);
 
 create policy "Anyone can delete expenses"

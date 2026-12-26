@@ -17,12 +17,15 @@ import {
 } from '../days/queries'
 import type { ExpenseDaySummary } from '../days/types'
 import { AddExpenseForm } from './AddExpenseForm'
+import { EditExpenseModal } from './EditExpenseModal'
 import { ExpenseList } from './ExpenseList'
 import {
   useAddExpenseMutation,
   useDeleteExpenseMutation,
   useExpensesQuery,
+  useUpdateExpenseMutation,
 } from './queries'
+import type { Expense } from './types'
 
 export function DayLedgerPage() {
   const queryClient = useQueryClient()
@@ -36,9 +39,11 @@ export function DayLedgerPage() {
   const updateBudgetMutation = useUpdateDayBudgetMutation()
   const deleteDayMutation = useDeleteDayMutation()
   const addExpenseMutation = useAddExpenseMutation(dayId ?? '')
+  const updateExpenseMutation = useUpdateExpenseMutation(dayId ?? '')
   const deleteExpenseMutation = useDeleteExpenseMutation(dayId ?? '')
 
   const [showDeleteModal, setShowDeleteModal] = useState(false)
+  const [expenseToEdit, setExpenseToEdit] = useState<Expense | null>(null)
 
   const day = dayQuery.data ?? null
   const expenses = expensesQuery.data ?? []
@@ -67,6 +72,16 @@ export function DayLedgerPage() {
   async function handleAddExpense(name: string, amountCents: number) {
     if (!day) return
     await addExpenseMutation.mutateAsync({ name, amountCents })
+  }
+
+  async function handleUpdateExpense(name: string, amountCents: number) {
+    if (!expenseToEdit) return
+    await updateExpenseMutation.mutateAsync({
+      expenseId: expenseToEdit.id,
+      name,
+      amountCents,
+    })
+    setExpenseToEdit(null)
   }
 
   async function handleDeleteExpense(expenseId: string) {
@@ -164,6 +179,7 @@ export function DayLedgerPage() {
               <AddExpenseForm onAdd={handleAddExpense} />
               <ExpenseList
                 expenses={expenses}
+                onEdit={setExpenseToEdit}
                 onDelete={handleDeleteExpense}
               />
 
@@ -178,6 +194,14 @@ export function DayLedgerPage() {
                 </button>
                 <p className="font-mono text-[11px] text-slate-300">{day.id}</p>
               </footer>
+
+              {expenseToEdit && (
+                <EditExpenseModal
+                  expense={expenseToEdit}
+                  onSave={handleUpdateExpense}
+                  onCancel={() => setExpenseToEdit(null)}
+                />
+              )}
 
               {showDeleteModal && (
                 <DeleteDayModal
