@@ -13,7 +13,7 @@ A simple, fast expense ledger to track spending against a budget during a day at
 ```
 src/
 ├── lib/                 # Supabase client and BRL / UUID helpers
-├── shared/              # Tricolore bar, header, and setup notice
+├── shared/              # Brand mark, pull-to-refresh, and setup notice
 └── features/
     ├── days/            # Create, list, and delete expense days (UUID-based)
     ├── budget/          # Budget summary, progress bar, and inline budget editor

@@ -37,7 +37,7 @@ export function EditBudgetForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-3 space-y-2">
+    <form onSubmit={handleSubmit} className="mt-4 space-y-2">
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
           <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-sm font-semibold text-slate-400 sm:text-xs">
@@ -49,7 +49,7 @@ export function EditBudgetForm({
             autoFocus
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            className="tabular-nums w-full rounded-lg border border-france-blue bg-white py-1.5 pr-3 pl-10 text-base text-slate-900 outline-none ring-2 ring-france-blue/15 sm:pl-9 sm:text-sm"
+            className="tabular-nums w-full rounded-xl bg-white py-2 pr-3 pl-10 text-base font-semibold text-slate-900 shadow-xs outline-none ring-2 ring-white/40 sm:pl-9 sm:text-sm"
             disabled={saving}
           />
         </div>
@@ -57,7 +57,7 @@ export function EditBudgetForm({
           type="submit"
           disabled={saving}
           aria-label="Salvar orçamento"
-          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg bg-france-blue text-white transition hover:bg-france-blue-dark disabled:opacity-50 sm:h-8 sm:w-8"
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl bg-white text-france-blue shadow-xs transition hover:bg-blue-50 disabled:opacity-50 sm:h-9 sm:w-9"
         >
           <Check className="h-4 w-4" />
         </button>
@@ -66,12 +66,16 @@ export function EditBudgetForm({
           onClick={onCancel}
           disabled={saving}
           aria-label="Cancelar edição"
-          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 sm:h-8 sm:w-8"
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/25 bg-white/10 text-white transition hover:bg-white/20 sm:h-9 sm:w-9"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
-      {error && <p className="text-xs font-medium text-france-red-dark">{error}</p>}
+      {error && (
+        <p className="rounded-lg bg-france-red/90 px-2.5 py-1.5 text-xs font-medium text-white">
+          {error}
+        </p>
+      )}
     </form>
   )
 }

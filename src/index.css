@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, serif;
   --color-france-blue: #002395;
   --color-france-blue-dark: #001A70;
   --color-france-blue-soft: #EEF2FF;

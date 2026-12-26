@@ -7,10 +7,15 @@ const RESISTANCE = 0.45
 
 interface PullToRefreshProps {
   onRefresh: () => Promise<void>
+  variant?: 'light' | 'dark'
   children: ReactNode
 }
 
-export function PullToRefresh({ onRefresh, children }: PullToRefreshProps) {
+export function PullToRefresh({
+  onRefresh,
+  variant = 'light',
+  children,
+}: PullToRefreshProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const onRefreshRef = useRef(onRefresh)
   onRefreshRef.current = onRefresh
@@ -110,6 +115,8 @@ export function PullToRefresh({ onRefresh, children }: PullToRefreshProps) {
     <div ref={containerRef}>
       <div
         className={`flex items-center justify-center overflow-hidden ${
+          variant === 'dark' ? 'bg-france-blue' : ''
+        } ${
           pullDistance === 0 ? 'transition-[height] duration-200 ease-out' : ''
         }`}
         style={{ height: `${indicatorHeight}px` }}
@@ -118,9 +125,13 @@ export function PullToRefresh({ onRefresh, children }: PullToRefreshProps) {
         {isActive && (
           <div
             className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-              refreshing || isReady
-                ? 'bg-france-blue-soft text-france-blue'
-                : 'text-slate-500'
+              variant === 'dark'
+                ? refreshing || isReady
+                  ? 'bg-white/20 text-white'
+                  : 'text-white/80'
+                : refreshing || isReady
+                  ? 'bg-france-blue-soft text-france-blue'
+                  : 'text-slate-500'
             }`}
           >
             <RefreshCw

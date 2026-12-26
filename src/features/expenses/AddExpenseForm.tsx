@@ -19,7 +19,7 @@ export function AddExpenseForm({ onAdd }: AddExpenseFormProps) {
 
     const trimmedName = name.trim()
     if (!trimmedName) {
-      setError('Digite o nome do gasto.')
+      setError('Digite o que comprou.')
       return
     }
 
@@ -43,52 +43,59 @@ export function AddExpenseForm({ onAdd }: AddExpenseFormProps) {
   }
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-      <h2 className="mb-3 text-sm font-bold text-slate-900">Adicionar gasto</h2>
-
-      <form onSubmit={handleSubmit} className="space-y-3">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_140px]">
+    <section>
+      <form onSubmit={handleSubmit}>
+        <div className="flex items-center gap-2 rounded-2xl border border-slate-200/90 bg-slate-50/70 py-1.5 pr-1.5 pl-4 shadow-xs transition focus-within:border-france-blue focus-within:bg-white focus-within:ring-2 focus-within:ring-france-blue/15">
           <input
             ref={nameInputRef}
             type="text"
             value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Ex: Água de coco, Estacionamento"
+            onChange={(e) => {
+              setName(e.target.value)
+              if (error) setError(null)
+            }}
+            placeholder="O que comprou?"
             maxLength={80}
-            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-france-blue focus:ring-2 focus:ring-france-blue/15 sm:text-sm"
+            aria-label="O que comprou?"
+            className="min-w-0 flex-1 bg-transparent text-base text-slate-900 outline-none placeholder:text-slate-400 sm:text-sm"
             disabled={submitting}
           />
 
-          <div className="relative">
-            <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-base font-semibold text-slate-400 sm:text-sm">
-              R$
-            </span>
+          <span className="h-6 w-px shrink-0 bg-slate-200" aria-hidden="true" />
+
+          <div className="flex shrink-0 items-center gap-1">
+            <span className="text-sm font-medium text-slate-400">R$</span>
             <input
               type="text"
               inputMode="decimal"
               value={amount}
-              onChange={(e) => setAmount(e.target.value)}
+              onChange={(e) => {
+                setAmount(e.target.value)
+                if (error) setError(null)
+              }}
               placeholder="0,00"
-              className="tabular-nums w-full rounded-xl border border-slate-300 bg-white py-2.5 pr-3 pl-10 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-france-blue focus:ring-2 focus:ring-france-blue/15 sm:pl-9 sm:text-sm"
+              aria-label="Valor em reais"
+              className="tabular-nums w-18 bg-transparent text-right text-base font-medium text-slate-900 outline-none placeholder:text-slate-400 sm:w-20 sm:text-sm"
               disabled={submitting}
             />
           </div>
+
+          <button
+            type="submit"
+            disabled={submitting}
+            aria-label="Adicionar gasto"
+            title="Adicionar gasto"
+            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-france-blue text-white shadow-xs transition hover:bg-france-blue-dark disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <Plus className="h-5 w-5" />
+          </button>
         </div>
 
         {error && (
-          <p className="rounded-lg bg-france-red-soft px-3 py-2 text-xs font-medium text-france-red-dark">
+          <p className="mt-2 rounded-lg bg-france-red-soft px-3 py-1.5 text-xs font-medium text-france-red-dark">
             {error}
           </p>
         )}
-
-        <button
-          type="submit"
-          disabled={submitting}
-          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-france-blue px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-france-blue-dark disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          <Plus className="h-4 w-4" />
-          {submitting ? 'Adicionando...' : 'Adicionar gasto'}
-        </button>
       </form>
     </section>
   )

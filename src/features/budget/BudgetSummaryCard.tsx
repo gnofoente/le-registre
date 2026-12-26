@@ -1,6 +1,8 @@
 import { useState } from 'react'
-import { Check, Copy, Pencil } from 'lucide-react'
+import { Link } from 'wouter'
+import { ArrowLeft, Check, Link2, Pencil } from 'lucide-react'
 import { formatBRL } from '../../lib/format'
+import { BrandMark } from '../../shared/BrandMark'
 import type { ExpenseDay } from '../days/types'
 import { EditBudgetForm } from './EditBudgetForm'
 
@@ -44,28 +46,34 @@ export function BudgetSummaryCard({
   }
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
-      <div className="border-b border-slate-100 px-5 py-4">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h1 className="truncate text-lg font-bold text-slate-900">{day.name}</h1>
-            <p className="mt-0.5 truncate font-mono text-[11px] text-slate-400">
-              {day.id}
-            </p>
-          </div>
+    <section className="mx-auto max-w-lg px-5 pt-4 pb-10 text-white">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+        <div className="justify-self-start">
+          <Link
+            href="/"
+            aria-label="Voltar para o início"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/85 transition hover:bg-white/15 hover:text-white"
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </Link>
+        </div>
+
+        <BrandMark />
+
+        <div className="justify-self-end">
           <button
             type="button"
             onClick={handleCopyLink}
-            className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-france-blue hover:bg-france-blue-soft hover:text-france-blue"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-white/20"
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-france-blue" />
+                <Check className="h-3.5 w-3.5" />
                 Copiado!
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5" />
+                <Link2 className="h-3.5 w-3.5" />
                 Copiar link
               </>
             )}
@@ -73,69 +81,79 @@ export function BudgetSummaryCard({
         </div>
       </div>
 
-      <div className="px-5 py-5">
-        <div className="flex items-baseline justify-between gap-2">
+      <div className="mt-6">
+        <h1 className="font-serif truncate text-3xl font-semibold tracking-tight text-white">
+          {day.name}
+        </h1>
+
+        <div className="mt-4 flex items-end justify-between gap-3">
           <div>
-            <p
-              className={`text-xs font-semibold tracking-wide uppercase ${
-                isOverBudget ? 'text-france-red' : 'text-slate-500'
-              }`}
-            >
-              {isOverBudget ? 'Acima do orçamento' : 'Disponível'}
-            </p>
-            <p
-              className={`tabular-nums mt-1 text-3xl font-extrabold tracking-tight ${
-                isOverBudget ? 'text-france-red' : 'text-france-blue'
-              }`}
-            >
+            {isOverBudget ? (
+              <span className="inline-flex items-center rounded-full bg-france-red px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-white uppercase">
+                Acima do orçamento
+              </span>
+            ) : (
+              <p className="text-xs font-medium text-blue-100/80">Disponível</p>
+            )}
+            <p className="tabular-nums mt-1 text-4xl font-extrabold tracking-tight text-white sm:text-[42px]">
+              {isOverBudget ? '-' : ''}
               {formatBRL(Math.abs(remainingCents))}
             </p>
           </div>
 
           <span
-            className={`tabular-nums rounded-full px-2.5 py-1 text-xs font-bold ${
+            className={`tabular-nums mb-1 rounded-full px-2.5 py-1 text-xs font-semibold ${
               isOverBudget
-                ? 'bg-france-red-soft text-france-red-dark'
-                : 'bg-france-blue-soft text-france-blue'
+                ? 'bg-france-red text-white'
+                : 'bg-white/15 text-blue-50'
             }`}
           >
             {percentUsed}% usado
           </span>
         </div>
 
-        <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+        <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-white/20">
           <div
-            className={`h-full rounded-full transition-all duration-300 ${
-              isOverBudget ? 'bg-france-red' : 'bg-france-blue'
+            className={`relative h-full rounded-full transition-all duration-300 ${
+              isOverBudget ? 'bg-france-red' : 'bg-white'
             }`}
             style={{ width: `${barWidth}%` }}
-          />
+          >
+            {!isOverBudget && barWidth > 0 && (
+              <span
+                className="absolute top-0 right-0 h-full w-2 rounded-r-full bg-france-red"
+                aria-hidden="true"
+              />
+            )}
+          </div>
         </div>
 
-        <div className="mt-4 flex items-center justify-between text-sm">
+        <div className="mt-5 flex items-end justify-between gap-4">
           <div>
-            <span className="text-slate-500">Gasto: </span>
-            <span className="tabular-nums font-semibold text-slate-900">
+            <p className="text-xs text-blue-100/75">Gasto</p>
+            <p className="tabular-nums mt-0.5 text-base font-bold text-white">
               {formatBRL(totalSpentCents)}
-            </span>
+            </p>
           </div>
 
-          <div className="flex items-center gap-1.5">
-            <span className="text-slate-500">Orçamento:</span>
-            <span className="tabular-nums font-semibold text-slate-900">
-              {formatBRL(day.budget_cents)}
-            </span>
-            {!editing && (
-              <button
-                type="button"
-                onClick={() => setEditing(true)}
-                aria-label="Editar orçamento"
-                title="Editar orçamento"
-                className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-slate-400 transition hover:bg-france-blue-soft hover:text-france-blue"
-              >
-                <Pencil className="h-3.5 w-3.5" />
-              </button>
-            )}
+          <div className="text-right">
+            <p className="text-xs text-blue-100/75">Orçamento</p>
+            <div className="mt-0.5 flex items-center justify-end gap-1.5">
+              <p className="tabular-nums text-base font-bold text-white">
+                {formatBRL(day.budget_cents)}
+              </p>
+              {!editing && (
+                <button
+                  type="button"
+                  onClick={() => setEditing(true)}
+                  aria-label="Editar orçamento"
+                  title="Editar orçamento"
+                  className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-blue-100/80 transition hover:bg-white/15 hover:text-white"
+                >
+                  <Pencil className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
